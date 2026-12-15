@@ -1,3 +1,12 @@
 public class SignedText {
-    
+    private String firstName;
+    private String lastName;
+    public SignedText(String fName, String lName) {
+        firstName = fName;
+        lastName = lName;
+    }
+    public String getSignature() {
+        if (firstName.length() == 0) return lastName;
+        return firstName.substring(0, 1) + "-" + lastName;
+    }
 }
