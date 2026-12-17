@@ -10,10 +10,14 @@ public class SignedText {
         return firstName.substring(0, 1) + "-" + lastName;
     }
     public String addSignature(String toSign) {
-        if (toSign.indexOf(getSignature()) != -1) {
-            if (toSign.indexOf(getSignature()) == toSign.length() - getSignature().length()) {
-                return toSign;
-            }
+        String signature = getSignature();
+
+        if (toSign.startsWith(signature)) {
+            return toSign.substring(signature.length()) + signature;
         }
+        if (toSign.endsWith(signature)) {
+            return toSign;
+        }
+        return toSign + signature;
     }
 }
