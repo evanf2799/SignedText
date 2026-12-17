@@ -11,7 +11,9 @@ public class SignedText {
     }
     public String addSignature(String toSign) {
         if (toSign.indexOf(getSignature()) != -1) {
-            return "y";
+            if (toSign.indexOf(getSignature()) == toSign.length() - getSignature().length()) {
+                return toSign;
+            }
         }
     }
 }
