@@ -9,4 +9,9 @@ public class SignedText {
         if (firstName.length() == 0) return lastName;
         return firstName.substring(0, 1) + "-" + lastName;
     }
+    public String addSignature(String toSign) {
+        if (toSign.indexOf(getSignature()) != -1) {
+            return "y";
+        }
+    }
 }
